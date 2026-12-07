@@ -1,0 +1,26 @@
+name = "Flappy Meca"
+
+[achievements.first-flight]
+title = "Primeiro Voo"
+description = "Bata as asas pela primeira vez"
+points = 5
+
+[achievements.pipe-novice]
+title = "Iniciante nos Canos"
+description = "Passe por 1 cano em uma única partida"
+points = 10
+
+[achievements.pipe-pro]
+title = "Profissional dos Canos"
+description = "Passe por 10 canos em uma única partida"
+points = 25
+
+[achievements.pipe-master]
+title = "Bizarro"
+description = "Seja bizarro e consiga passar por 25 canos"
+points = 50
+
+[achievements.pipe-legend]
+title = "Lenda dos Canos"
+description = "Passe por 100 canos em uma única partida"
+points = 100

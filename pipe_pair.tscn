@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/pipe_pair.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://sprites/Pipes/Pipe-1/Head.png" id="2_head"]
+[ext_resource type="Texture2D" path="res://sprites/Pipes/Pipe-1/Shaft.png" id="3_shaft"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe"]
+size = Vector2(96, 1500)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_score"]
+size = Vector2(20, 180)
+
+[node name="PipePair" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="TopPipe" type="Area2D" parent="."]
+position = Vector2(0, -90)
+
+[node name="Shaft" type="Sprite2D" parent="TopPipe"]
+texture_filter = 1
+position = Vector2(0, -798)
+scale = Vector2(6, 1404)
+texture = ExtResource("3_shaft")
+centered = true
+
+[node name="Head" type="Sprite2D" parent="TopPipe"]
+texture_filter = 1
+position = Vector2(0, -48)
+scale = Vector2(6, 6)
+texture = ExtResource("2_head")
+centered = true
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPipe"]
+position = Vector2(0, -750)
+shape = SubResource("RectangleShape2D_pipe")
+
+[node name="BottomPipe" type="Area2D" parent="."]
+position = Vector2(0, 90)
+
+[node name="Shaft" type="Sprite2D" parent="BottomPipe"]
+texture_filter = 1
+position = Vector2(0, 798)
+scale = Vector2(6, 1404)
+texture = ExtResource("3_shaft")
+centered = true
+
+[node name="Head" type="Sprite2D" parent="BottomPipe"]
+texture_filter = 1
+position = Vector2(0, 48)
+scale = Vector2(6, 6)
+texture = ExtResource("2_head")
+centered = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPipe"]
+position = Vector2(0, 750)
+shape = SubResource("RectangleShape2D_pipe")
+
+[node name="ScoreArea" type="Area2D" parent="."]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea"]
+shape = SubResource("RectangleShape2D_score")
