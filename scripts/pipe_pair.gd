@@ -45,4 +45,3 @@ func _apply_textures(head_tex: Texture2D, shaft_tex: Texture2D) -> void:
 	bottom_head.texture = head_tex
 	top_shaft.texture = shaft_tex
 	bottom_shaft.texture = shaft_tex
-

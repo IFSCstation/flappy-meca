@@ -1,14 +1,14 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene format=3 uid="uid://bwwf5clkgc5rw"]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
-[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
-[ext_resource type="Texture2D" path="res://icon.svg" id="3_icon"]
+[ext_resource type="Script" uid="uid://dr8iuyg84qtef" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://vqoy75gpnsec" path="res://scripts/player.gd" id="2_player"]
+[ext_resource type="Texture2D" uid="uid://be4cjit13naye" path="res://icon.svg" id="3_icon"]
 [ext_resource type="PackedScene" path="res://pipe_pair.tscn" id="4_pipepair"]
-[ext_resource type="AudioStream" path="res://sounds/jump.wav" id="5_jump"]
-[ext_resource type="AudioStream" path="res://sounds/pass-pipe.wav" id="6_pass"]
-[ext_resource type="AudioStream" path="res://sounds/hit-2.wav" id="7_hit"]
-[ext_resource type="Texture2D" path="res://sprites/Grass.png" id="8_grass"]
-[ext_resource type="Texture2D" path="res://sprites/clouds/cloud1.png" id="9_cloud"]
+[ext_resource type="AudioStream" uid="uid://7w3fcgsmbuwe" path="res://sounds/jump.wav" id="5_jump"]
+[ext_resource type="AudioStream" uid="uid://beytu303ryklq" path="res://sounds/pass-pipe.wav" id="6_pass"]
+[ext_resource type="AudioStream" uid="uid://xgcue5ljayrx" path="res://sounds/hit-2.wav" id="7_hit"]
+[ext_resource type="Texture2D" uid="uid://d4jtt4pt5gt7m" path="res://sprites/Grass.png" id="8_grass"]
+[ext_resource type="Texture2D" uid="uid://7lx3laykje3l" path="res://sprites/clouds/cloud1.png" id="9_cloud"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bird"]
 radius = 34.0
@@ -16,81 +16,80 @@ radius = 34.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1536, 96)
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=1889232146]
 script = ExtResource("1_main")
 pipe_pair_scene = ExtResource("4_pipepair")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1085882188]
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.36, 0.75, 0.92, 1)
 
-[node name="Clouds" type="Node2D" parent="."]
+[node name="Clouds" type="Node2D" parent="." unique_id=200984152]
 
-[node name="Cloud1" type="Sprite2D" parent="Clouds"]
+[node name="Cloud1" type="Sprite2D" parent="Clouds" unique_id=580945823]
 texture_filter = 1
 position = Vector2(120, 110)
 scale = Vector2(4, 4)
 texture = ExtResource("9_cloud")
 
-[node name="Cloud2" type="Sprite2D" parent="Clouds"]
+[node name="Cloud2" type="Sprite2D" parent="Clouds" unique_id=115900275]
 texture_filter = 1
 position = Vector2(420, 170)
 scale = Vector2(3.5, 3.5)
 texture = ExtResource("9_cloud")
 
-[node name="Cloud3" type="Sprite2D" parent="Clouds"]
+[node name="Cloud3" type="Sprite2D" parent="Clouds" unique_id=868711713]
 texture_filter = 1
 position = Vector2(760, 90)
 scale = Vector2(4.5, 4.5)
 texture = ExtResource("9_cloud")
 
-[node name="Cloud4" type="Sprite2D" parent="Clouds"]
+[node name="Cloud4" type="Sprite2D" parent="Clouds" unique_id=305557828]
 texture_filter = 1
 position = Vector2(1020, 190)
 scale = Vector2(3, 3)
 texture = ExtResource("9_cloud")
 
-[node name="Cloud5" type="Sprite2D" parent="Clouds"]
+[node name="Cloud5" type="Sprite2D" parent="Clouds" unique_id=1429655524]
 texture_filter = 1
 position = Vector2(1320, 130)
 scale = Vector2(4, 4)
 texture = ExtResource("9_cloud")
 
-[node name="Pipes" type="Node2D" parent="."]
+[node name="Pipes" type="Node2D" parent="." unique_id=951386381]
 
-[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1822600388 groups=["player"]]
 position = Vector2(220, 320)
 script = ExtResource("2_player")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player"]
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=351946201]
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("3_icon")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=803720847]
 shape = SubResource("CircleShape2D_bird")
 
-[node name="JumpSFX" type="AudioStreamPlayer2D" parent="Player"]
+[node name="JumpSFX" type="AudioStreamPlayer2D" parent="Player" unique_id=351670941]
 stream = ExtResource("5_jump")
 
-[node name="Ground" type="StaticBody2D" parent="."]
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1064955805]
 position = Vector2(576, 620)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=2061302781]
 shape = SubResource("RectangleShape2D_ground")
 
-[node name="GroundVisual" type="Node2D" parent="Ground"]
+[node name="GroundVisual" type="Node2D" parent="Ground" unique_id=617731689]
 
-[node name="StripA" type="Sprite2D" parent="Ground/GroundVisual"]
+[node name="StripA" type="Sprite2D" parent="Ground/GroundVisual" unique_id=702940747]
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(0, 0)
 scale = Vector2(6, 6)
 texture = ExtResource("8_grass")
 region_enabled = true
 region_rect = Rect2(0, 0, 256, 16)
 
-[node name="StripB" type="Sprite2D" parent="Ground/GroundVisual"]
+[node name="StripB" type="Sprite2D" parent="Ground/GroundVisual" unique_id=2000517925]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(1536, 0)
@@ -99,24 +98,24 @@ texture = ExtResource("8_grass")
 region_enabled = true
 region_rect = Rect2(0, 0, 256, 16)
 
-[node name="Ceiling" type="StaticBody2D" parent="."]
+[node name="Ceiling" type="StaticBody2D" parent="." unique_id=947779113]
 position = Vector2(576, -40)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=1991677178]
 shape = SubResource("RectangleShape2D_ground")
 
-[node name="SpawnTimer" type="Timer" parent="."]
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1696160314]
 wait_time = 1.6
 
-[node name="ScoreSFX" type="AudioStreamPlayer" parent="."]
+[node name="ScoreSFX" type="AudioStreamPlayer" parent="." unique_id=1334783504]
 stream = ExtResource("6_pass")
 
-[node name="HitSFX" type="AudioStreamPlayer" parent="."]
+[node name="HitSFX" type="AudioStreamPlayer" parent="." unique_id=1456474386]
 stream = ExtResource("7_hit")
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=447595219]
 
-[node name="ScoreLabel" type="Label" parent="UI"]
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=104646188]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -131,7 +130,7 @@ theme_override_font_sizes/font_size = 56
 text = "0"
 horizontal_alignment = 1
 
-[node name="GameOverLabel" type="Label" parent="UI"]
+[node name="GameOverLabel" type="Label" parent="UI" unique_id=2117197863]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -148,7 +147,7 @@ theme_override_font_sizes/font_size = 48
 text = "Fim de Jogo"
 horizontal_alignment = 1
 
-[node name="HintLabel" type="Label" parent="UI"]
+[node name="HintLabel" type="Label" parent="UI" unique_id=240834435]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -166,7 +165,7 @@ theme_override_font_sizes/font_size = 24
 text = "Pressione Espaço / A para voar"
 horizontal_alignment = 1
 
-[node name="Menu" type="Control" parent="UI"]
+[node name="Menu" type="Control" parent="UI" unique_id=1757798321]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -175,7 +174,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Dim" type="ColorRect" parent="UI/Menu"]
+[node name="Dim" type="ColorRect" parent="UI/Menu" unique_id=1951917742]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -184,7 +183,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.35)
 
-[node name="Panel" type="PanelContainer" parent="UI/Menu"]
+[node name="Panel" type="PanelContainer" parent="UI/Menu" unique_id=54618245]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -198,11 +197,11 @@ offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="UI/Menu/Panel"]
+[node name="VBox" type="VBoxContainer" parent="UI/Menu/Panel" unique_id=301972000]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TitleLabel" type="Label" parent="UI/Menu/Panel/VBox"]
+[node name="TitleLabel" type="Label" parent="UI/Menu/Panel/VBox" unique_id=123765183]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
@@ -210,27 +209,25 @@ theme_override_font_sizes/font_size = 42
 text = "FLAPPY MECA"
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="UI/Menu/Panel/VBox"]
+[node name="SubtitleLabel" type="Label" parent="UI/Menu/Panel/VBox" unique_id=1344063364]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Menu Principal"
 horizontal_alignment = 1
 
-[node name="StartButton" type="Button" parent="UI/Menu/Panel/VBox"]
+[node name="StartButton" type="Button" parent="UI/Menu/Panel/VBox" unique_id=2023976880]
 layout_mode = 2
 focus_neighbor_top = NodePath("../QuitButton")
 focus_neighbor_bottom = NodePath("../QuitButton")
 text = "Iniciar"
 
-[node name="QuitButton" type="Button" parent="UI/Menu/Panel/VBox"]
+[node name="QuitButton" type="Button" parent="UI/Menu/Panel/VBox" unique_id=435323474]
 layout_mode = 2
 focus_neighbor_top = NodePath("../StartButton")
 focus_neighbor_bottom = NodePath("../StartButton")
 text = "Sair"
 
-
-
-[node name="HighScoresPanel" type="PanelContainer" parent="UI/Menu"]
+[node name="HighScoresPanel" type="PanelContainer" parent="UI/Menu" unique_id=1886935975]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -244,27 +241,28 @@ offset_bottom = 170.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/Menu/HighScoresPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="UI/Menu/HighScoresPanel" unique_id=1700781204]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="VBox" type="VBoxContainer" parent="UI/Menu/HighScoresPanel/MarginContainer"]
+[node name="VBox" type="VBoxContainer" parent="UI/Menu/HighScoresPanel/MarginContainer" unique_id=1975591431]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="UI/Menu/HighScoresPanel/MarginContainer/VBox"]
+[node name="Title" type="Label" parent="UI/Menu/HighScoresPanel/MarginContainer/VBox" unique_id=1741739193]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Melhores Pontuações"
 horizontal_alignment = 1
 
-[node name="Rows" type="VBoxContainer" parent="UI/Menu/HighScoresPanel/MarginContainer/VBox"]
+[node name="Rows" type="VBoxContainer" parent="UI/Menu/HighScoresPanel/MarginContainer/VBox" unique_id=277070651]
 layout_mode = 2
 theme_override_constants/separation = 4
-[node name="ControlsHint" type="PanelContainer" parent="UI/Menu"]
+
+[node name="ControlsHint" type="PanelContainer" parent="UI/Menu" unique_id=754095515]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -278,16 +276,15 @@ offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/Menu/ControlsHint"]
+[node name="MarginContainer" type="MarginContainer" parent="UI/Menu/ControlsHint" unique_id=449038526]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="Label" type="Label" parent="UI/Menu/ControlsHint/MarginContainer"]
+[node name="Label" type="Label" parent="UI/Menu/ControlsHint/MarginContainer" unique_id=271023401]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "D-Pad / Analógico Esquerdo: Navegar    A: Selecionar"
 horizontal_alignment = 2
-

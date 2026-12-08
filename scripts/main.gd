@@ -213,9 +213,6 @@ func _spawn_pipe_pair() -> void:
 	pipes_spawned += 1
 	var pair = pipe_pair_scene.instantiate()
 	pair.position = Vector2(1300, randf_range(pipe_min_y, pipe_max_y))
-	# After 25 pipes spawned in this run, switch to Pipe-2 visuals.
-	if pipes_spawned > 25 and pair.has_method("set_pipe_variant"):
-		pair.set_pipe_variant(2)
 	# Configure gap by moving child pipes if present
 	var top = pair.get_node_or_null("TopPipe")
 	var bottom = pair.get_node_or_null("BottomPipe")
@@ -233,6 +230,10 @@ func _spawn_pipe_pair() -> void:
 	pair.scored.connect(_on_pipe_scored)
 	pair.hit.connect(_on_pipe_hit)
 	pipes_container.add_child(pair)
+	# After 25 pipes spawned in this run, switch to Pipe-2 visuals.
+	# Must be called AFTER add_child so @onready vars are initialized.
+	if pipes_spawned > 25 and pair.has_method("set_pipe_variant"):
+		pair.set_pipe_variant(2)
 
 func _on_pipe_scored() -> void:
 	if game_over:
@@ -387,4 +388,3 @@ func _refresh_highscores_label() -> void:
 		row.add_child(rank)
 		row.add_child(value)
 		highscores_rows.add_child(row)
-
