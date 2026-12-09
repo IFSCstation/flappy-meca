@@ -153,7 +153,7 @@ func _start_new_game() -> void:
 	_update_score()
 	game_over_label.visible = false
 	hint_label.visible = true
-	hint_label.text = "Pressione Espaço / A para voar"
+	hint_label.text = "Pressione Espaço / A / Clique / Toque para voar"
 	_clear_pipes()
 	_reset_player()
 	spawn_timer.stop()
@@ -188,7 +188,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if in_menu:
 		# Let focused buttons handle ui_* actions (arrows/dpad/left stick + accept).
 		return
-	if event.is_action_pressed("jump") or event.is_action_pressed("ui_accept"):
+	
+	var is_jump_input: bool = event.is_action_pressed("jump") or event.is_action_pressed("ui_accept")
+	
+	# Mouse click (left button)
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		is_jump_input = true
+	
+	# Touchscreen tap
+	if event is InputEventScreenTouch and event.pressed:
+		is_jump_input = true
+	
+	if is_jump_input:
 		if game_over:
 			_restart()
 			return
